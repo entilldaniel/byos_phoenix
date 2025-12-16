@@ -9,7 +9,6 @@ defmodule TrmnlWeb.APIController do
   def display(conn, _params) do
     with [api_key | _] <- get_req_header(conn, "access-token"),
          device = %Inventory.Device{} <- Inventory.get_device_by_api_key(api_key) do
-      Inventory.ping(device)
       json(conn, display_ok(device))
     else
       _ -> json(conn, display_error())
@@ -38,17 +37,22 @@ defmodule TrmnlWeb.APIController do
   defp display_ok(device) do
     # The device uses the filename to determine if the screen should be updated, so base the filename on the timestamp
     filename = (device.screen_generated_at |> DateTime.to_unix() |> Integer.to_string()) <> ".bmp"
+    IO.inspect(filename)
+    IO.inspect(device.latest_screen)
+    #      image_url: TrmnlWeb.Endpoint.url() <> device.latest_screen,
 
     %{
       status: 0,
-      image_url: TrmnlWeb.Endpoint.url() <> device.latest_screen,
-      filename: filename,
-      refresh_rate: device.refresh_interval,
+      image_url:
+        "https://superuniversal-philomena-devotionally.ngrok-free.dev/generated/boobies.png",
+      filename: "boobies.png",
+      refresh_rate: 60,
       reset_firmware: false,
       update_firmware: false,
       firmware_url: nil,
       special_function: "sleep"
     }
+    |> IO.inspect()
   end
 
   defp display_error do

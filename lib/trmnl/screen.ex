@@ -26,7 +26,8 @@ defmodule Trmnl.Screen do
   def regenerate(device) do
     # --- Render the screen ---
     Logger.debug("Generating screen for device #{device.id}...")
-    screen_path = render_current_bmp(device)
+    # screen_path = render_current_bmp(device)
+    screen_path = "/generated/test.bmp"
 
     # --- Update the device ---
     Inventory.update_device(device, %{
