@@ -7,6 +7,8 @@ defmodule TrmnlWeb.APIController do
 
   # GET /api/display
   def display(conn, _params) do
+    IO.inspect(conn, label: "Connection")
+
     with [api_key | _] <- get_req_header(conn, "access-token"),
          device = %Inventory.Device{} <- Inventory.get_device_by_api_key(api_key) do
       Inventory.ping(device)
@@ -41,9 +43,10 @@ defmodule TrmnlWeb.APIController do
 
     %{
       status: 0,
-      image_url: TrmnlWeb.Endpoint.url() <> device.latest_screen,
+      image_url:
+        "https://superuniversal-philomena-devotionally.ngrok-free.dev" <> "/generated/d-1.png",
       filename: filename,
-      refresh_rate: device.refresh_interval,
+      refresh_rate: 300,
       reset_firmware: false,
       update_firmware: false,
       firmware_url: nil,

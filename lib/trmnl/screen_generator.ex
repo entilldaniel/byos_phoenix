@@ -12,8 +12,8 @@ defmodule Trmnl.ScreenGenerator do
   alias Trmnl.Playlist
   alias Trmnl.Screen
 
-  # 15 minutes
-  @regenerate_interval 900_000
+  # 30 seconds
+  @regenerate_interval 30_000
 
   # --- Public API ---
 
@@ -56,7 +56,6 @@ defmodule Trmnl.ScreenGenerator do
     end)
     |> Stream.run()
 
-    Logger.debug("All screens regenerated.")
     {:noreply, state}
   end
 end
